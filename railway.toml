@@ -1,0 +1,33 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "docker-compose up -d"
+healthcheckPath = "/"
+healthcheckTimeout = 300
+
+[[services]]
+name = "postgres"
+image = "postgres:15-alpine"
+port = 5432
+
+[[services]]
+name = "redis"
+image = "redis:7-alpine"
+port = 6379
+
+[[services]]
+name = "chatwoot"
+image = "chatwoot/chatwoot:latest"
+port = 3000
+
+[[services]]
+name = "evolution-api"
+image = "atendai/evolution-api:latest"
+port = 8080
+
+[[services]]
+name = "n8n"
+image = "n8nio/n8n:latest"
+port = 5678
